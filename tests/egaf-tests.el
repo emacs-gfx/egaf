@@ -6453,6 +6453,8 @@ background `lbox' subtree identity preserved)."
       (when (and app (egaf-live-p app)) (egaf-unmount app))
       (when (buffer-live-p buf) (kill-buffer buf)))))
 
+(defvar ns-working-text)
+
 (ert-deftest egaf-test-editable-focus-immune-to-sibling-app-flush-and-cjk-ime ()
   "Regression: sibling app flushes/unmounts and popups must never unlink focused input."
   (let ((egfx-default-backend 'mock)

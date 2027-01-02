@@ -1719,6 +1719,8 @@ popup closes in sibling buffers from ever unlinking a focused `egaf-editable'."
            (egaf--focused-editable-entry app)
            app)))))
 
+(defvar ns-working-text)
+
 (defun egaf--ns-put-working-text-advice (orig-fn &rest args)
   "Route macOS Cocoa IME preedit directly into focused `egaf-editable' widgets."
   (if (and (not (and (fboundp 'ns-in-echo-area) (ns-in-echo-area)))
